@@ -1,0 +1,9 @@
+[package]
+name = "ide"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+env = "1.0.1"
+ncurses = "6.0.1"
+ncurses-rs = "0.0.3"
