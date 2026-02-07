@@ -6,7 +6,6 @@ use std::io::prelude::*;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-
     initscr();
     keypad(stdscr(), true);
     noecho();
@@ -38,17 +37,23 @@ fn main() {
     }
 
     loop {
+        let max_x = COLS;
+        let max_y = LINES;
+        if x > (max_x as usize) {
+            y -= 1;
+            x = 0;
+        }
         let ch = getch();
-        if ch == 'q' as i32 {
-            break;
-        } else if ch == KEY_BACKSPACE || ch == 127 {
-            if x > 0 {
-                x -= 1;
-                mv(y as i32, x as i32);
-                addch(' ' as u32);
-                mv(y as i32, x as i32);
-                screen[y][x] = ' ';
-            }
+        if ch == KEY_BACKSPACE {
+            delch();
+        } else if ch == KEY_RIGHT {
+            x += 1
+        } else if ch == KEY_LEFT {
+            x -= 1
+        } else if ch == KEY_UP {
+            y -= 1
+        } else if ch == KEY_DOWN {
+            y += 1
         } else if ch == 19 {
             // Ctrl+S
             if args.len() < 2 {
@@ -67,6 +72,8 @@ fn main() {
                     writeln!(file, "{}", line).unwrap();
                 }
             }
+        } else if ch == 3 {
+            break;
         } else {
             let c = ch as u8 as char;
             addch(c as u32);
@@ -80,6 +87,7 @@ fn main() {
                 }
             }
         }
+        mv(y as i32, x as i32);
         refresh();
     }
     endwin();
